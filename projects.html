@@ -1,55 +1,121 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Projects — Thanachote Li</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
 
-<div class="site-wrap">
+  <div class="site-wrap">
 
-  <nav class="site-nav" aria-label="Main navigation">
-    <a class="nav-logo" href="index.html">Thanachote Li</a>
-    <ul class="nav-links">
-      <li><a href="projects.html" class="active">Projects</a></li>
-      <li><a href="photo.html">Photography</a></li>
-      <li><a href="blog.html">Blog</a></li>
-      <li><a href="cv.html">CV</a></li>
-    </ul>
-  </nav>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="nav-logo" href="index.html">Thanachote Li</a>
+      <ul class="nav-links">
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="photo.html">Photography</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="cv.html">CV</a></li>
+      </ul>
+    </nav>
 
-  <header>
-    <h1 class="page-title">Projects</h1>
-    <p class="page-subtitle">Things I've built, researched, or shipped.</p>
-  </header>
+    <header>
+      <h1 class="page-title">Projects</h1>
+      <p class="page-subtitle">Things I've built, researched, or shipped.</p>
+    </header>
 
-  <main class="project-grid">
-    <article class="project-card" id="catia-diagnostic-checker">
-      <div class="project-card-header">
-        <h2 class="project-name">CATIA V5 Diagnostic Checker</h2>
-        <span class="project-year">In progress</span>
-      </div>
-      <p class="project-desc">
-        A current project, as mentioned on the home page. More details will be added as they are ready.
-      </p>
-    </article>
-  </main>
+    <main class="project-grid">
+      <article class="project-card" id="tb-screening">
+        <div class="project-card-header">
+          <h2 class="project-name">Tuberculosis Screening from Chest X-rays</h2>
+          <span class="project-year">Python, PyTorch, scikit-learn, Pandas</span>
+        </div>
+        <ul class="project-list">
+          <li>Developed a DenseNet-121 model in PyTorch to screen for tuberculosis on chest X-rays, outputting a 0–1
+            suspicion score using the Montgomery and Shenzhen datasets (800 images).</li>
+          <li>Built a reproducible data pipeline with a stratified 60/20/20 train/validation/test split by dataset and
+            label, including 12-bit to 8-bit intensity normalization, resizing, and augmentation.</li>
+          <li>Fine-tuned an ImageNet-pretrained model with a class-weighted loss and validation-AUC checkpoint
+            selection, then evaluated accuracy and AUC on held-out test data.</li>
+        </ul>
+      </article>
 
-  <footer class="site-footer">
-    <!-- <p>© 2024 Your Name</p> -->
-    <ul class="footer-links">
-      <li><a href="https://github.com/thanachoteli" target="_blank" rel="noopener">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/thanachote-li-000aa525b/" target="_blank" rel="noopener">LinkedIn</a></li>
-    </ul>
-  </footer>
+      <article class="project-card" id="phonemelab">
+        <div class="project-card-header">
+          <h2 class="project-name">PhonemeLab: Thai Grapheme-to-Phoneme Web App</h2>
+          <span class="project-year">React, TypeScript, Tailwind CSS, Vite, FastAPI, PyTorch</span>
+        </div>
+        <ul class="project-list">
+          <li>Built a full-stack web application that converts Thai text into phoneme sequences in real time, with a
+            React and TypeScript frontend using Vite and React Router.</li>
+          <li>Designed a responsive UI with a sticky navbar, loading and disabled states, error handling, and one-click
+            copy of the output to the clipboard.</li>
+          <li>Developed a REST API with FastAPI that loads a custom PyTorch seq2seq model (BiLSTM encoder with
+            attention) once at startup and serves low-latency CPU inference.</li>
+          <li>Deployed the frontend on Cloudflare and the backend on Render; configured CORS, build-time environment
+            variables, and separate development and production API endpoints.</li>
+          <li><a class="a-link" href="https://phonemelab.thanachoteli-2006.workers.dev/"">Live
+              Website</a></li>
+        </ul>
+      </article>
 
-</div>
+      <article class=" project-card" id="thai-g2p-model">
+              <div class="project-card-header">
+                <h2 class="project-name">Thai Grapheme-to-Phoneme (G2P) Model</h2>
+                <span class="project-year">Python, NumPy, PyTorch</span>
+              </div>
+              <ul class="project-list">
+                <li>Built a sequence-to-sequence G2P model in PyTorch to convert Thai text into Thai IPA phonetic
+                  transcriptions using a Thai grapheme dataset from Hugging Face.</li>
+                <li>Designed preprocessing and character-level tokenization pipelines, including vocabulary building and
+                  phoneme normalization, to handle Thai script.</li>
+                <li>Implemented an attention-based encoder-decoder architecture trained with teacher forcing on batched,
+                  padded sequences.</li>
+                <li>Evaluated predictions using Phoneme Error Rate (PER) and word accuracy to guide model tuning.</li>
+                <li><a class="a-link"
+                    href="https://forge.coreweave.com/wandb/thanachoteli-2006-/thai-g2p-model/reports/g2p-model-report--VmlldzoxODQwNTc1Mw?accessToken=w23zz4l7yi6coohjuya935ie97l0mb4mmzbuz5gx59y8y0quxwc558g09iowh2h4"
+                    target="_blank" rel="noopener noreferrer">Project
+                    Report</a></li>
+              </ul>
+      </article>
 
-<script src="main.js" defer></script>
+      <article class="project-card" id="catia-diagnostic-checker">
+        <div class="project-card-header">
+          <h2 class="project-name">CATIA V5 Sketch Diagnostic Checker</h2>
+          <span class="project-year">Python, PyCATIA</span>
+        </div>
+        <ul class="project-list">
+          <li>Developed a student-facing tool that compares instructor baseline and student CATIA V5 sketch data (JSON)
+            to flag dimension and constraint errors without revealing the correct design.</li>
+          <li>Implemented input validation and explicit reporting of unknown or unsupported cases, producing repeatable,
+            non-solution-revealing diagnostic messages.</li>
+          <li>Validated the tool against labeled and instructor-held private test cases.</li>
+          <li><a class="a-link" href="https://github.com/thanachoteli/CATIA-V5-Sketch-Checker" target="_blank"
+              rel="noopener noreferrer">GitHub Repository</a></li>
+        </ul>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <!-- <p>© 2024 Your Name</p> -->
+      <ul class="footer-links">
+        <li><a href="https://github.com/thanachoteli" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/thanachote-li-000aa525b/" target="_blank" rel="noopener">LinkedIn</a>
+        </li>
+      </ul>
+    </footer>
+
+  </div>
+
+  <script src="main.js" defer></script>
 </body>
+
 </html>
