@@ -15,7 +15,7 @@
 
 <body>
 
-  <div class="site-wrap">
+  <div class="site-wrap projects-wrap">
 
     <nav class="site-nav" aria-label="Main navigation">
       <a class="nav-logo" href="index.html">Thanachote Li</a>
@@ -33,58 +33,95 @@
     </header>
 
     <main class="project-grid">
+      <article class="project-card" id="phonemelab">
+        <div class="project-card-header">
+          <h2 class="project-name">PhonemeLab: Thai Grapheme-to-Phoneme Web App</h2>
+          <span class="project-year">React, TypeScript, Tailwind CSS, FastAPI, PyTorch, PostgreSQL</span>
+        </div>
+        <ul class="project-list">
+          <li>Built a FastAPI REST API that serves a trained G2P model, loading it once at startup for CPU inference.
+          </li>
+          <li>Implemented authentication with Argon2 password hashing and JWT-protected routes, backed by PostgreSQL,
+            SQLAlchemy, and Alembic migrations.</li>
+          <li>Developed a responsive React and TypeScript frontend with login and registration flows, loading and error
+            states, and one-click copying of results.</li>
+          <li>Deployed the frontend on Cloudflare and the API and database on Render, configuring CORS, build-time
+            environment variables, and separate development and production endpoints.</li>
+        </ul>
+        <div class="project-actions">
+          <a class="project-action" href="https://phonemelab.thanachoteli-2006.workers.dev/" target="_blank"
+            rel="noopener noreferrer">Open Live Demo <span aria-hidden="true">↗</span></a>
+          <a class="project-action" href="https://github.com/thanachoteli/phonemelab" target="_blank"
+            rel="noopener noreferrer">View GitHub Repository <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="project-card" id="thai-g2p-model">
+        <div class="project-card-header">
+          <h2 class="project-name">Thai Grapheme-to-Phoneme (G2P) Model</h2>
+          <span class="project-year">Python, PyTorch, Hugging Face Datasets</span>
+        </div>
+        <ul class="project-list">
+          <li>Built a PyTorch sequence-to-sequence model that converts Thai text into phonetic transcriptions, trained
+            on 50,625 words from a Hugging Face dataset.</li>
+          <li>Developed character-level tokenization, vocabulary-building, and phoneme-normalization preprocessing for
+            Thai script.</li>
+          <li>Trained an attention-based encoder-decoder with a bidirectional LSTM encoder and Bahdanau attention,
+            using teacher forcing on batched, padded sequences.</li>
+          <li>Evaluated with phoneme error rate (PER) and word accuracy, reaching 4.86% PER and 82.3% word accuracy on
+            a held-out test set.</li>
+        </ul>
+        <div class="project-actions">
+          <a class="project-action"
+            href="https://forge.coreweave.com/wandb/thanachoteli-2006-/thai-g2p-model/reports/g2p-model-report--VmlldzoxODQwNTc1Mw?accessToken=w23zz4l7yi6coohjuya935ie97l0mb4mmzbuz5gx59y8y0quxwc558g09iowh2h4"
+            target="_blank" rel="noopener noreferrer">Read Project Report <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
       <article class="project-card" id="tb-screening">
         <div class="project-card-header">
           <h2 class="project-name">Tuberculosis Screening from Chest X-rays</h2>
           <span class="project-year">Python, PyTorch, scikit-learn, Pandas</span>
         </div>
         <ul class="project-list">
-          <li>Developed a DenseNet-121 model in PyTorch to screen for tuberculosis on chest X-rays, outputting a 0–1
-            suspicion score using the Montgomery and Shenzhen datasets (800 images).</li>
-          <li>Built a reproducible data pipeline with a stratified 60/20/20 train/validation/test split by dataset and
-            label, including 12-bit to 8-bit intensity normalization, resizing, and augmentation.</li>
+          <li>Developed a DenseNet-121 classifier in PyTorch to screen chest X-rays for tuberculosis, outputting a
+            0–1 suspicion score, trained on the combined Montgomery and Shenzhen datasets (800 images).</li>
+          <li>Built a reproducible pipeline with a fixed seed and a 60/20/20 split stratified by source dataset and
+            label, autocontrast normalization, 224×224 resizing, and anatomy-preserving augmentation (rotation, shift,
+            scale, and brightness/contrast jitter; no flips).</li>
           <li>Fine-tuned an ImageNet-pretrained model with a class-weighted loss and validation-AUC checkpoint
-            selection, then evaluated accuracy and AUC on held-out test data.</li>
+            selection, achieving 0.958 AUC and 88.1% accuracy on a held-out test set of 160 images.</li>
+          <li>Packaged inference as a CLI script that exports per-image scores, thresholded predictions, and test
+            metrics in JSON.</li>
         </ul>
+        <div class="project-actions">
+          <a class="project-action" href="https://github.com/thanachoteli/TuberculosisX-rays" target="_blank"
+            rel="noopener noreferrer">View GitHub Repository <span aria-hidden="true">↗</span></a>
+        </div>
       </article>
 
-      <article class="project-card" id="phonemelab">
+      <article class="project-card" id="biphone-triphone-modeling">
         <div class="project-card-header">
-          <h2 class="project-name">PhonemeLab: Thai Grapheme-to-Phoneme Web App</h2>
-          <span class="project-year">React, TypeScript, Tailwind CSS, Vite, FastAPI, PyTorch</span>
+          <h2 class="project-name">Biphone and Triphone Modeling</h2>
+          <span class="project-year">Python, NumPy, Pandas</span>
         </div>
         <ul class="project-list">
-          <li>Built a full-stack web application that converts Thai text into phoneme sequences in real time, with a
-            React and TypeScript frontend using Vite and React Router.</li>
-          <li>Designed a responsive UI with a sticky navbar, loading and disabled states, error handling, and one-click
-            copy of the output to the clipboard.</li>
-          <li>Developed a REST API with FastAPI that loads a custom PyTorch seq2seq model (BiLSTM encoder with
-            attention) once at startup and serves low-latency CPU inference.</li>
-          <li>Deployed the frontend on Cloudflare and the backend on Render; configured CORS, build-time environment
-            variables, and separate development and production API endpoints.</li>
-          <li><a class="a-link" href="https://phonemelab.thanachoteli-2006.workers.dev/"">Live
-              Website</a></li>
+          <li>Converted phoneme-level dataset transcriptions into biphone and triphone representations to model
+            context-dependent speech sounds.</li>
+          <li>Generated data that helped the team identify missing and under-represented phonetic units, revealing
+            coverage gaps and supporting dataset improvement.</li>
         </ul>
       </article>
 
-      <article class=" project-card" id="thai-g2p-model">
-              <div class="project-card-header">
-                <h2 class="project-name">Thai Grapheme-to-Phoneme (G2P) Model</h2>
-                <span class="project-year">Python, NumPy, PyTorch</span>
-              </div>
-              <ul class="project-list">
-                <li>Built a sequence-to-sequence G2P model in PyTorch to convert Thai text into Thai IPA phonetic
-                  transcriptions using a Thai grapheme dataset from Hugging Face.</li>
-                <li>Designed preprocessing and character-level tokenization pipelines, including vocabulary building and
-                  phoneme normalization, to handle Thai script.</li>
-                <li>Implemented an attention-based encoder-decoder architecture trained with teacher forcing on batched,
-                  padded sequences.</li>
-                <li>Evaluated predictions using Phoneme Error Rate (PER) and word accuracy to guide model tuning.</li>
-                <li><a class="a-link"
-                    href="https://forge.coreweave.com/wandb/thanachoteli-2006-/thai-g2p-model/reports/g2p-model-report--VmlldzoxODQwNTc1Mw?accessToken=w23zz4l7yi6coohjuya935ie97l0mb4mmzbuz5gx59y8y0quxwc558g09iowh2h4"
-                    target="_blank" rel="noopener noreferrer">Project
-                    Report</a></li>
-              </ul>
+      <article class="project-card" id="movie-recommendation-system">
+        <div class="project-card-header">
+          <h2 class="project-name">Movie Recommendation System</h2>
+          <span class="project-year">Python, Pandas, scikit-learn</span>
+        </div>
+        <ul class="project-list">
+          <li>Developed a content-based movie recommendation system using CSV datasets.</li>
+          <li>Cleaned and preprocessed the data with Pandas and built a similarity model with scikit-learn.</li>
+        </ul>
       </article>
 
       <article class="project-card" id="catia-diagnostic-checker">
@@ -95,12 +132,14 @@
         <ul class="project-list">
           <li>Developed a student-facing tool that compares instructor baseline and student CATIA V5 sketch data (JSON)
             to flag dimension and constraint errors without revealing the correct design.</li>
-          <li>Implemented input validation and explicit reporting of unknown or unsupported cases, producing repeatable,
-            non-solution-revealing diagnostic messages.</li>
+          <li>Implemented input validation and explicit reporting of unknown or unsupported cases, producing repeatable
+            diagnostic messages that do not reveal the solution.</li>
           <li>Validated the tool against labeled and instructor-held private test cases.</li>
-          <li><a class="a-link" href="https://github.com/thanachoteli/CATIA-V5-Sketch-Checker" target="_blank"
-              rel="noopener noreferrer">GitHub Repository</a></li>
         </ul>
+        <div class="project-actions">
+          <a class="project-action" href="https://github.com/thanachoteli/CATIA-V5-Sketch-Checker" target="_blank"
+            rel="noopener noreferrer">View GitHub Repository <span aria-hidden="true">↗</span></a>
+        </div>
       </article>
     </main>
 

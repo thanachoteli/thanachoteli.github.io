@@ -77,6 +77,10 @@ a {
   max-width: 960px;
 }
 
+.projects-wrap {
+  max-width: 960px;
+}
+
 /* ─── Nav ─────────────────────────────────────────────────── */
 .site-nav {
   padding: var(--space-8) 0 var(--space-6);
@@ -494,20 +498,42 @@ a {
 /* ─── Project cards ───────────────────────────────────────── */
 .project-grid {
   display: grid;
-  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: var(--space-6);
 }
 
 .project-card {
+  position: relative;
+  isolation: isolate;
   background: var(--surface);
   border: 1px solid var(--rule);
   border-radius: var(--radius);
   padding: var(--space-6);
-  transition: border-color 0.15s;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
   display: block;
 }
 
-.project-card:hover {
+.project-card::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(45, 91, 227, 0.12), transparent 70%);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.project-card:hover,
+.project-card:focus-within {
   border-color: var(--accent);
+  box-shadow: 0 10px 24px rgba(26, 26, 24, 0.1);
+}
+
+.project-card:hover::before,
+.project-card:focus-within::before {
+  opacity: 1;
 }
 
 .project-card-header {
@@ -530,9 +556,57 @@ a {
 }
 
 .project-list {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: 1.25rem;
+}
+
+.project-actions {
   display: flex;
-  flex-wrap: wrap;
-  padding-left: 12px
+  gap: var(--space-3);
+  justify-content: center;
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+}
+
+.project-action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease,
+    box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.project-action span {
+  color: var(--accent);
+  transition: color 0.25s ease;
+}
+
+.project-action:hover,
+.project-action:focus-visible {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(45, 91, 227, 0.2);
+}
+
+.project-action:hover span,
+.project-action:focus-visible span {
+  color: #fff;
+}
+
+.project-action:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .a-link {
